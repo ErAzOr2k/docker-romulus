@@ -1,5 +1,8 @@
 FROM jlesage/baseimage-gui:ubuntu-20.04
 
+LABEL org.opencontainers.image.title="Romulus"
+LABEL org.opencontainers.image.source="https://github.com/ErAzOr2k/docker-romulus"
+
 RUN set -x && \
  dpkg --add-architecture i386 && \
  apt-get update && \
@@ -20,5 +23,10 @@ RUN set -x && \
 
 
 COPY root/ /
+
+RUN chmod +x \
+  /startapp.sh \
+  /etc/cont-init.d/99-romulus \
+  /etc/services.d/wineserver/run
 
 ENV APP_NAME="Romulus"

@@ -1,0 +1,13 @@
+services:
+  romulus:
+    image: ghcr.io/erazor2k/docker-romulus:latest
+    container_name: romulus
+    restart: unless-stopped
+    ports:
+      - "5800:5800"
+    environment:
+      - USER_ID=1000
+      - GROUP_ID=1000
+    volumes:
+      - "./config:/config"
+      - "./roms:/roms"

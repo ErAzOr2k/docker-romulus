@@ -3,6 +3,9 @@ services:
     image: ghcr.io/erazor2k/docker-romulus:latest
     container_name: romulus
     restart: unless-stopped
+    # 32-bit Wine needs network calls that Docker's default profile blocks
+    security_opt:
+      - seccomp:unconfined
     ports:
       - "5800:5800"
     environment:

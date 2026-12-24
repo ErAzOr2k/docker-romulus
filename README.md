@@ -24,6 +24,13 @@ See `compose.yaml` for an example.
 | USER_ID | User ID | 1000 |
 | GROUP_ID | Group ID | 1000 |
 
+## Security option
+
+Current Docker versions block network calls of 32-bit programs. Wine
+does not start without `seccomp:unconfined` (see `compose.yaml`). This
+weakens the isolation of the container, so do not expose it to the
+internet.
+
 ## Ports and volumes
 
 | Port / path | Description |
